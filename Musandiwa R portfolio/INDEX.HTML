@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musandiwa's Portfolio</title>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <!-- GOOGLE FONT – EXACT APPLE “HELLO” STYLE (Great Vibes) -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #cc0070;
+            --dark: #121212;
+            --light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f9;
+            scroll-behavior: smooth;
+        }
+        
+        /* Navbar - Fixed, clean, follows HCI: clear labels, large touch targets */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+        .logo {
+            font-family: 'Great Vibes', cursive;   /* Exact match to the “Hello” font you showed */
+            font-size: 2.8rem;                     /* Bigger so the script flows beautifully */
+            font-style: normal;
+            font-weight: 400;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -2px;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+        
+        .logo:hover {
+            color: #005fa3;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Mobile hamburger (pure CSS + JS) */
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        /* Hero / Homepage - Photo + Welcome + Quick Contact */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #307973, #0602ddc7);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            padding: 2rem;
+            z-index: 2;
+        }
+        
+        .hero-photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 8px solid rgba(255,255,255,0.9);
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .quick-contact {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .quick-contact a {
+            color: white;
+            font-size: 2rem;
+            transition: transform 0.3s;
+        }
+        
+        .quick-contact a:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Sections - Consistent padding, good contrast */
+        section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* About Me */
+        #about {
+            background: white;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .skill-tag {
+            background: #e6f0ff;
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Projects - Card layout (HCI: clear hierarchy, hover feedback) */
+        #projects {
+            background: #f4f7f9;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .project-info {
+            padding: 1.5rem;
+        }
+        
+        /* Contact - Simple & accessible */
+        #contact {
+            background: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-info i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-right: 1rem;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        input, textarea {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #005fa3;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsiveness (Mobile-first + HCI friendly) */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: start;
+                padding-top: 3rem;
+                transition: left 0.4s;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">Musandiwa Rolivhuwa</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home"><i class="fas fa-home"></i> Home</a>
+                <a href="#about"><i class="fas fa-user"></i> About</a>
+                <a href="#projects"><i class="fas fa-folder"></i> Projects</a>
+                <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+</br>
+</br>
+</br>
+
+    <!-- HOMEPAGE / INTRODUCTION -->
+    <header id="home">
+        <div class="hero-content">
+            <!-- REPLACE THIS IMAGE WITH YOUR OWN PHOTO -->
+            <!-- Upload your photo to GitHub as "profile.jpg" and change src="profile.jpg" -->
+            <img src="img/b.jpeg" alt="Musandiwa - Portrait" class="hero-photo">
+            
+            <h1>Welcome! I'm Musandiwa</h1>
+           <p>Passionate about User-Centered Design | Web Developer &amp; HCI Student, University of Venda</p>
+            
+            <!-- Quick contact icons directly on homepage as requested -->
+            <div class="quick-contact">
+                <a href="musandiwarolivhuwa90@gmail.com" title="Email me"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/23010031" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/musandiwa-rolivhuwa-b8126931a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            
+            <p style="margin-top: 3rem; font-size: 1.1rem;">
+                Scroll down or click the navigation to explore my journey
+            </p>
+        </div>
+    </header>
+
+    <!-- ABOUT ME -->
+    <section id="about">
+        <h2>About Me</h2>
+        
+        <div class="about-grid">
+            <div>
+                <h3>Academic Background</h3>
+                <p><strong>Student, University of Venda</strong><br>
+                Currently pursuing BSc Computer Science • 2024–2026<br><br>
+                Passionate about Human-Computer Interaction and creating intuitive digital experiences.</p>
+                
+                <h3 style="margin-top: 2rem;">Career Goals</h3>
+                <p>To become a professional Front-End Developer / UX Designer and contribute to meaningful tech projects that improve people's lives.</p>
+            </div>
+            
+            <div>
+                <h3>Skills &amp; Tools</h3>
+                <div class="skills">
+                    <div class="skill-tag"><i class="fab fa-html5"></i> HTML5</div>
+                    <div class="skill-tag"><i class="fab fa-css3-alt"></i> CSS3</div>
+                    <div class="skill-tag"><i class="fab fa-js"></i> JavaScript</div>
+                    <div class="skill-tag"><i class="fas fa-paint-brush"></i> UI/UX Design</div>
+                    <div class="skill-tag"><i class="fas fa-mobile-alt"></i> Responsive Design</div>
+                    <div class="skill-tag"><i class="fas fa-users"></i> User Research</div>
+                    <!-- Add more skills here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <h2>Projects</h2>
+        
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <!-- Replace image with your actual project screenshot -->
+                <img src="img/Personal Finance Tracker.jpg" alt="Project 1 Screenshot">
+                <div class="project-info">
+                    <h3>Project 1:Personal Finance Tracker</h3>
+                    <p>Track expenses, income and budges goals</p>
+                    <p><strong>Tools:</strong> HTML, CSS, Figma and Python</p>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="project-card">
+                <!-- Replace image with your actual project screenshot -->
+                <img src="img/driving-hero-image-1920x700-b9bdaa8753ed (1).png" alt="Project 2 Screenshot">
+                <div class="project-info">
+                    <h3>Project 2: Game Development</h3>
+                    <p>Create a 2D platformer with levels, enemies and power up</p>
+                    <p><strong>Tools:</strong>Python, Pygame, C#t</p>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <!-- Replace image with your actual project screenshot -->
+                <img src="img/Sentiment Analysis on SOcial Media.jpg" alt="Project 2 Screenshot">
+                <div class="project-info">
+                    <h3>Project 3:Sentiment Analysis on Social Media</h3>
+                    <p>Analyze public opinion on treding topics or brand</p>
+                    <p><strong>Tools:</strong>Python, NLTK, Reddit APl </p>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <!-- Replace image with your actual project screenshot -->
+                <img src="img/Virtual Study Buddy.jpg" alt="Project 2 Screenshot">
+                <div class="project-info">
+                    <h3>Project 4: Virtual Study Buddy</h3>
+                    <p>Suggest study resources, group study sessions and track progress</p>
+                    <p><strong>Tools:</strong>Python, Machine Learning, Flask</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <!-- Replace image with your actual project screenshot -->
+                <img src="img/Quiz Game with Leaderboards.webp" alt="Project 2 Screenshot">
+                <div class="project-info">
+                    <h3>Project 5: Quiz Game with Leaderboards</h3>
+                    <p>Create a quiz game with scoring</p>
+                    <p><strong>Tools:</strong>Node.js, MangoDB, JavaScript</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <!-- Replace image with your actual project screenshot -->
+                <img src="img/Screenshot (2).png" alt="Project 2 Screenshot">
+                <div class="project-info">
+                    <h3>Project 6: Personal Porfolio Website</h3>
+                    <p>Showcase project, skills and experience with a sleek Ul</p>
+                    <p><strong>Tools:</strong> HTML, CSS, JavaScript</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+        
+        <div class="contact-grid">
+            <div class="contact-info">
+                <p><i class="fas fa-envelope"></i> <strong>Email:</strong> musandiwarolivhuwa90gmail.com</p>
+                <p><i class="fab fa-github"></i> <strong>GitHub:</strong> <a href="https://github.com/23010031" target="_blank">github.com/yourusername</a></p>
+                <p><i class="fab fa-linkedin"></i> <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/musandiwa-rolivhuwa-b8126931a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">linkedin.com/in/yourprofile</a></p>
+            </div>
+            
+            <!-- Simple form (no backend – just for demo; you can connect later) -->
+            <form class="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Musandiwa • Built with ♥ using HTML &amp; CSS<br>
+        <small>COM 2301 Assignment – All sections in one clean file</small>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Smooth scrolling (already enabled via CSS, but extra safety)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Close mobile menu after click
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
